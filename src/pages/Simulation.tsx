@@ -166,10 +166,10 @@ const DEVICE_NAMES: Record<string, string> = {
 // instrument-station project) instead of the generic placeholder/canvas flow.
 const DVXR_DEVICES = new Set(["blood-analyzer", "centrifuge", "spectro"]);
 
-const DvxrSimulation = ({ deviceName }: { deviceName: string }) => (
+const DvxrSimulation = ({ deviceId, deviceName }: { deviceId: string; deviceName: string }) => (
   <div className="flex-1 notebook-grid bg-background">
     <iframe
-      src="/dvxr/index.html"
+      src={`/dvxr/index.html?device=${encodeURIComponent(deviceId)}`}
       title={`${deviceName} — DvXR simulation`}
       className="w-full h-full border-0"
       allow="autoplay; fullscreen"
@@ -431,7 +431,7 @@ const Simulation = () => {
       </header>
 
       {!isPatientMonitor && !isDvxrDevice && <ComingSoon deviceName={deviceName} onBack={() => navigate("/simulation")} />}
-      {isDvxrDevice && <DvxrSimulation deviceName={deviceName} />}
+      {isDvxrDevice && <DvxrSimulation deviceId={deviceId} deviceName={deviceName} />}
       {isPatientMonitor && (<>
 
       {/* Version tabs - open detailed modal on click */}
